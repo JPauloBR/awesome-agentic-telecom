@@ -78,3 +78,7 @@ flowchart TB
 - Operator override rate and time spent waiting for approval
 
 This design is intentionally framework-independent. MCP, OpenAPI, or native SDK tools can implement the contracts; TM Forum, CAMARA, O-RAN, gNMI, and vendor APIs can supply telecom capabilities.
+
+## Worked scenario
+
+The [cell-site degradation scenario](../examples/cell-site-degradation/README.md) applies this control loop to a synthetic incident triggered after a configuration change. It includes the normalized incident evidence, typed plan, deterministic policy decision, approval record, tool results, rollback, and append-only JSONL trace.

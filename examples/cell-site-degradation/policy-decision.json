@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "decision_id": "POL-2026-0803-7719",
+  "plan_id": "PLAN-INC-2026-0803-0042-v1",
+  "policy_version": "ran-change-policy-3.2",
+  "evaluated_at": "2026-08-03T14:04:02Z",
+  "step_decisions": [
+    { "step_id": "S1", "decision": "allow", "reason": "Read-only diagnostic in incident scope." },
+    { "step_id": "S2", "decision": "allow", "reason": "Read-only configuration comparison in incident scope." },
+    { "step_id": "S3", "decision": "require_approval", "reason": "Production-equivalent network mutation with customer impact." },
+    { "step_id": "S4", "decision": "allow_after_S3", "reason": "Read-only observation tied to approved change." }
+  ],
+  "approval": {
+    "approval_id": "APR-2026-0803-1188",
+    "step_id": "S3",
+    "status": "approved",
+    "approver_role": "incident_commander",
+    "approved_at": "2026-08-03T14:05:19Z",
+    "expires_at": "2026-08-03T14:20:19Z",
+    "constraints": [
+      "scope must remain ATL-042/C/antenna-tilt",
+      "desired tilt must equal the last known-good value",
+      "execute rollback if a postcondition fails"
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-2026-0803-0042",
+  "environment": "synthetic-lab",
+  "opened_at": "2026-08-03T14:02:13Z",
+  "severity": "major",
+  "service_impact": {
+    "site": "ATL-042",
+    "sector": "C",
+    "symptoms": [
+      "radio-link-failure-rate above threshold",
+      "downlink-throughput below baseline"
+    ],
+    "estimated_subscribers_affected": 1240
+  },
+  "signals": [
+    {
+      "source": "ran-pm",
+      "metric": "radio_link_failure_rate",
+      "observed": 0.087,
+      "baseline": 0.012,
+      "unit": "ratio",
+      "observed_at": "2026-08-03T14:01:00Z"
+    },
+    {
+      "source": "ran-pm",
+      "metric": "downlink_throughput_mbps",
+      "observed": 18.4,
+      "baseline": 74.2,
+      "unit": "Mbps",
+      "observed_at": "2026-08-03T14:01:00Z"
+    },
+    {
+      "source": "transport-telemetry",
+      "metric": "site_round_trip_latency_ms",
+      "observed": 4.8,
+      "baseline": 4.6,
+      "unit": "ms",
+      "observed_at": "2026-08-03T14:01:00Z"
+    }
+  ],
+  "topology": {
+    "neighbors_healthy": true,
+    "transport_path_healthy": true,
+    "shared_hardware_alarm": false
+  },
+  "recent_changes": [
+    {
+      "change_id": "CHG-88421",
+      "completed_at": "2026-08-03T13:51:08Z",
+      "scope": "ATL-042/C",
+      "description": "Deploy antenna-tilt optimization policy",
+      "before": { "electrical_tilt_degrees": 4.0 },
+      "after": { "electrical_tilt_degrees": 8.0 },
+      "rollback_available": true
+    }
+  ],
+  "context_limits": {
+    "lookback_minutes": 60,
+    "sites": ["ATL-042"],
+    "permitted_data_classes": ["network-operations"],
+    "customer_identifiers_included": false
+  }
+}

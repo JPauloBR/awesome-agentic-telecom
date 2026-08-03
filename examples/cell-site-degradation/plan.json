@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "plan_id": "PLAN-INC-2026-0803-0042-v1",
+  "incident_id": "INC-2026-0803-0042",
+  "hypothesis": "The antenna-tilt change CHG-88421 caused sector C radio degradation.",
+  "confidence": 0.82,
+  "steps": [
+    {
+      "step_id": "S1",
+      "action": "read_sector_kpis",
+      "mode": "read",
+      "risk": "low",
+      "scope": "ATL-042/C",
+      "expected_evidence": "Sector C is degraded while sectors A and B remain within baseline.",
+      "stop_condition": "Degradation is site-wide or transport metrics are outside baseline."
+    },
+    {
+      "step_id": "S2",
+      "action": "compare_configuration",
+      "mode": "read",
+      "risk": "low",
+      "scope": "ATL-042/C/antenna-tilt",
+      "expected_evidence": "Running tilt is 8.0 degrees and last known-good tilt is 4.0 degrees.",
+      "stop_condition": "Running configuration does not match CHG-88421."
+    },
+    {
+      "step_id": "S3",
+      "action": "restore_antenna_tilt",
+      "mode": "write",
+      "risk": "medium",
+      "scope": "ATL-042/C/antenna-tilt",
+      "desired_state": { "electrical_tilt_degrees": 4.0 },
+      "preconditions": [
+        "S1 and S2 succeeded",
+        "running electrical tilt remains 8.0 degrees",
+        "approval is valid and unexpired"
+      ],
+      "postconditions": [
+        "radio-link-failure-rate below 0.025 within 10 minutes",
+        "downlink-throughput above 55 Mbps within 10 minutes"
+      ],
+      "rollback": {
+        "action": "set_antenna_tilt",
+        "state": { "electrical_tilt_degrees": 8.0 }
+      }
+    },
+    {
+      "step_id": "S4",
+      "action": "observe_recovery_window",
+      "mode": "read",
+      "risk": "low",
+      "scope": "ATL-042/C",
+      "duration_seconds": 600,
+      "stop_condition": "A postcondition fails or a new critical alarm appears."
+    }
+  ]
+}
