@@ -16,6 +16,7 @@ The focus is the layer between an AI model and a production telecom environment:
 - [Reference architectures](#reference-architectures)
 - [Use-case map](#use-case-map)
 - [Contributing](#contributing)
+- [License](#license)
 
 ## Agent protocols and tool contracts
 
@@ -102,3 +103,7 @@ Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before openin
 ## Author
 
 Curated by [JP Oliveira](https://jpaulo.io) · [LinkedIn](https://www.linkedin.com/in/jpaulobr/)
+
+## License
+
+Released under [CC0 1.0 Universal](LICENSE). The curation, contracts, examples, and supporting code may be reused without restriction. Attribution is appreciated but not required.
