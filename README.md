@@ -13,6 +13,7 @@ The focus is the layer between an AI model and a production telecom environment:
 - [Agent orchestration](#agent-orchestration)
 - [Evaluation and observability](#evaluation-and-observability)
 - [Safety and governance](#safety-and-governance)
+- [Reference architectures](#reference-architectures)
 - [Use-case map](#use-case-map)
 - [Contributing](#contributing)
 
@@ -72,6 +73,10 @@ The focus is the layer between an AI model and a production telecom environment:
 - [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) — security risks and mitigations relevant to agents operating against privileged telecom tools.
 - [MITRE ATLAS](https://atlas.mitre.org/) — knowledge base of adversary tactics and techniques targeting AI-enabled systems.
 - [Cloud Security Alliance Agentic AI Red Teaming Guide](https://cloudsecurityalliance.org/artifacts/agentic-ai-red-teaming-guide) — threat-led guidance for testing autonomous agents and tool use.
+
+## Reference architectures
+
+- [Agent-assisted telecom incident triage](docs/incident-triage.md) — a vendor-neutral control loop for correlating operational signals, gathering bounded context, planning diagnostics, enforcing policy, executing tools, and escalating to a human operator.
 
 ## Use-case map
 
