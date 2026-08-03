@@ -24,5 +24,6 @@ jobs:
             --retry-wait-time 2
             --exclude '^https://www\.linkedin\.com/'
             --exclude '^https://www\.tmforum\.org/'
+            --exclude '^https://osm\.etsi\.org/'
             "**/*.md"
           fail: true
