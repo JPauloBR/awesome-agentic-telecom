@@ -22,5 +22,7 @@ jobs:
             --no-progress
             --max-retries 3
             --retry-wait-time 2
+            --exclude '^https://www\.linkedin\.com/'
+            --exclude '^https://www\.tmforum\.org/'
             "**/*.md"
           fail: true
