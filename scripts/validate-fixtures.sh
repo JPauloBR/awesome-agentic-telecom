@@ -2,14 +2,14 @@
 set -euo pipefail
 
 while IFS= read -r -d '' file; do
-  jq --exit-status empty "$file" >/dev/null
+  jq --exit-status 'true' "$file" >/dev/null
 done < <(find examples -type f -name '*.json' -print0)
 
 while IFS= read -r -d '' file; do
   line_number=0
   while IFS= read -r line || [[ -n "$line" ]]; do
     line_number=$((line_number + 1))
-    jq --exit-status empty <<<"$line" >/dev/null || {
+    jq --exit-status 'true' <<<"$line" >/dev/null || {
       printf 'Invalid JSON in %s at line %d\n' "$file" "$line_number" >&2
       exit 1
     }
