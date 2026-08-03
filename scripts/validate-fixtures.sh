@@ -48,3 +48,13 @@ jq --slurp --exit-status '
   (.[-1].event == "incident.resolved") and
   (.[-1].rollback_used == false)
 ' examples/cell-site-degradation/trace.jsonl >/dev/null
+
+jq --slurp --exit-status '
+  ([.[].sequence] == [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) and
+  (.[7].event == "observation.completed") and
+  (.[7].result.postconditions_met == false) and
+  (.[8].event == "rollback.completed") and
+  (.[8].rollback_of_step_id == "S3") and
+  (.[9].event == "incident.escalated") and
+  (.[9].rollback_used == true)
+' examples/cell-site-degradation/trace-rollback.jsonl >/dev/null

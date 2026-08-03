@@ -23,4 +23,11 @@ const traceWithUnknownEvent = readFileSync("examples/cell-site-degradation/trace
 traceWithUnknownEvent[0].event = "tool.executed_without_policy";
 assert.equal(validateTrace(traceWithUnknownEvent), false, "unknown trace events must be rejected");
 
+const rollbackWithoutIdempotency = readFileSync("examples/cell-site-degradation/trace-rollback.jsonl", "utf8")
+  .trim()
+  .split("\n")
+  .map((line) => JSON.parse(line));
+delete rollbackWithoutIdempotency.find((event) => event.event === "rollback.completed").idempotency_key;
+assert.equal(validateTrace(rollbackWithoutIdempotency), false, "rollback events without idempotency keys must be rejected");
+
 console.log("Schema guard tests passed");

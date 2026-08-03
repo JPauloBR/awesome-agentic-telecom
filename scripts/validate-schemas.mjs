@@ -6,17 +6,23 @@ const validations = [
   ["schemas/plan.schema.json", "examples/cell-site-degradation/plan.json", false],
   ["schemas/policy-decision.schema.json", "examples/cell-site-degradation/policy-decision.json", false],
   ["schemas/trace.schema.json", "examples/cell-site-degradation/trace.jsonl", true],
+  ["schemas/trace.schema.json", "examples/cell-site-degradation/trace-rollback.jsonl", true],
 ];
 
 const ajv = new Ajv2020({ allErrors: true, strict: true });
+const compiledSchemas = new Map();
 
 for (const [schemaPath, dataPath, isJsonLines] of validations) {
-  const schema = JSON.parse(readFileSync(schemaPath, "utf8"));
   const rawData = readFileSync(dataPath, "utf8").trim();
   const data = isJsonLines
     ? rawData.split("\n").map((line) => JSON.parse(line))
     : JSON.parse(rawData);
-  const validate = ajv.compile(schema);
+  let validate = compiledSchemas.get(schemaPath);
+  if (!validate) {
+    const schema = JSON.parse(readFileSync(schemaPath, "utf8"));
+    validate = ajv.compile(schema);
+    compiledSchemas.set(schemaPath, validate);
+  }
 
   if (!validate(data)) {
     console.error(`${dataPath} does not satisfy ${schemaPath}`);

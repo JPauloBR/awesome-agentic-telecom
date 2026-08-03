@@ -13,7 +13,8 @@ The triage objective is to determine whether the degradation was caused by the r
 - [`incident.json`](incident.json) — normalized signals and the bounded context available to the planner.
 - [`plan.json`](plan.json) — typed diagnostic and remediation steps with risk, evidence, stop conditions, and rollback requirements.
 - [`policy-decision.json`](policy-decision.json) — deterministic authorization results and the operator approval record.
-- [`trace.jsonl`](trace.jsonl) — append-only execution and decision trace, one JSON event per line.
+- [`trace.jsonl`](trace.jsonl) — successful recovery trace, one JSON event per line.
+- [`trace-rollback.jsonl`](trace-rollback.jsonl) — failed-postcondition path that rolls back and escalates.
 
 ## Execution walkthrough
 
@@ -23,6 +24,20 @@ The triage objective is to determine whether the degradation was caused by the r
 4. Policy allows the diagnostics automatically but pauses the restore until the incident commander approves it.
 5. The executor re-checks the preconditions, applies the change with an idempotency key, and watches the defined recovery metrics.
 6. Radio-link failures and throughput recover within the observation window. The executor records resolution; the rollback remains unused.
+
+## Failure-path variant
+
+The rollback trace starts from the same evidence, plan, policy result, and human approval. After the restore, throughput remains below the declared postcondition and a new critical alarm appears.
+
+The executor does not ask the model to improvise another write. It:
+
+1. marks the observation step as failed;
+2. invokes the rollback already bound to approved step `S3`;
+3. uses a distinct rollback idempotency key;
+4. verifies that the pre-change state was restored; and
+5. terminates automation with `incident.escalated` for operator ownership.
+
+This deliberately conservative behavior prevents an agent from chaining unapproved production mutations when reality diverges from its plan.
 
 ## Why the boundary matters
 
