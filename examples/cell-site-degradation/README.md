@@ -39,3 +39,5 @@ The model identifies and ranks a plausible cause, but it cannot authorize its ow
 | Roll back the restore | Medium | Pre-authorized only if the explicit postcondition fails. |
 
 Run `./scripts/validate-fixtures.sh` to verify that every JSON and JSONL artifact parses and that the required scenario contracts are present.
+
+The fixtures are validated against the reusable [JSON Schemas](../../schemas/README.md). Run `npm ci` once before invoking the validation script locally.

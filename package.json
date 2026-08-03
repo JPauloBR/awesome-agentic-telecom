@@ -1,0 +1,13 @@
+{
+  "name": "awesome-agentic-telecom-contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Validation tooling for the Awesome Agentic Telecom reference scenarios",
+  "license": "CC0-1.0",
+  "scripts": {
+    "validate": "./scripts/validate-fixtures.sh"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/JPauloBR/awesome-agentic-telecom/schemas/trace.schema.json",
+  "title": "Incident execution trace",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "required": ["sequence", "timestamp", "event"],
+    "properties": {
+      "sequence": { "type": "integer", "minimum": 1 },
+      "timestamp": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" },
+      "event": {
+        "enum": [
+          "incident.correlated",
+          "plan.validated",
+          "policy.evaluated",
+          "tool.completed",
+          "approval.recorded",
+          "observation.completed",
+          "incident.resolved",
+          "incident.escalated",
+          "rollback.completed"
+        ]
+      },
+      "incident_id": { "type": "string" },
+      "plan_id": { "type": "string" },
+      "decision_id": { "type": "string" },
+      "step_id": { "type": "string" },
+      "tool": { "type": "string" },
+      "attempt": { "type": "integer", "minimum": 1 },
+      "outcome": { "type": "string" },
+      "approval_id": { "type": "string" },
+      "approver_role": { "type": "string" },
+      "expires_at": { "type": "string" },
+      "idempotency_key": { "type": "string" },
+      "preconditions_valid": { "type": "boolean" },
+      "schema_version": { "type": "string" },
+      "evidence_refs": { "type": "array", "items": { "type": "string" } },
+      "result": { "type": "object" },
+      "resolution": { "type": "string" },
+      "rollback_used": { "type": "boolean" }
+    },
+    "additionalProperties": false
+  }
+}

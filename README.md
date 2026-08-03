@@ -78,6 +78,7 @@ The focus is the layer between an AI model and a production telecom environment:
 
 - [Agent-assisted telecom incident triage](docs/incident-triage.md) — a vendor-neutral control loop for correlating operational signals, gathering bounded context, planning diagnostics, enforcing policy, executing tools, and escalating to a human operator.
   - [Worked scenario: cell-site degradation after a configuration change](examples/cell-site-degradation/README.md) — machine-readable evidence, plan, policy decision, tool results, rollback, and audit trace.
+  - [Reusable JSON Schemas](schemas/README.md) — Draft 2020-12 contracts for incident evidence, plans, policy decisions, and trace events.
 
 ## Use-case map
 

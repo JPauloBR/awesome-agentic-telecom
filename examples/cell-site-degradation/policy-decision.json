@@ -8,7 +8,7 @@
     { "step_id": "S1", "decision": "allow", "reason": "Read-only diagnostic in incident scope." },
     { "step_id": "S2", "decision": "allow", "reason": "Read-only configuration comparison in incident scope." },
     { "step_id": "S3", "decision": "require_approval", "reason": "Production-equivalent network mutation with customer impact." },
-    { "step_id": "S4", "decision": "allow_after_S3", "reason": "Read-only observation tied to approved change." }
+    { "step_id": "S4", "decision": "allow_after_dependency", "reason": "Read-only observation tied to approved change S3." }
   ],
   "approval": {
     "approval_id": "APR-2026-0803-1188",

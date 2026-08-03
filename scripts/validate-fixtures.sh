@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+if [[ ! -d node_modules/ajv ]]; then
+  printf 'AJV is not installed. Run npm ci first.\n' >&2
+  exit 1
+fi
+
 while IFS= read -r -d '' file; do
   jq --exit-status 'true' "$file" >/dev/null
 done < <(find examples -type f -name '*.json' -print0)
@@ -15,6 +20,9 @@ while IFS= read -r -d '' file; do
     }
   done < "$file"
 done < <(find examples -type f -name '*.jsonl' -print0)
+
+node scripts/validate-schemas.mjs
+node scripts/test-schema-guards.mjs
 
 jq --exit-status '
   .incident_id == "INC-2026-0803-0042" and

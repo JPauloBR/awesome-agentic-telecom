@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/JPauloBR/awesome-agentic-telecom/schemas/incident.schema.json",
+  "title": "Normalized telecom incident",
+  "type": "object",
+  "required": ["schema_version", "incident_id", "environment", "opened_at", "severity", "service_impact", "signals", "topology", "recent_changes", "context_limits"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "incident_id": { "type": "string", "pattern": "^INC-[A-Za-z0-9-]+$" },
+    "environment": { "type": "string", "minLength": 1 },
+    "opened_at": { "$ref": "#/$defs/timestamp" },
+    "severity": { "enum": ["minor", "major", "critical"] },
+    "service_impact": {
+      "type": "object",
+      "required": ["site", "sector", "symptoms", "estimated_subscribers_affected"],
+      "properties": {
+        "site": { "type": "string", "minLength": 1 },
+        "sector": { "type": "string", "minLength": 1 },
+        "symptoms": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "estimated_subscribers_affected": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "signals": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["source", "metric", "observed", "baseline", "unit", "observed_at"],
+        "properties": {
+          "source": { "type": "string", "minLength": 1 },
+          "metric": { "type": "string", "minLength": 1 },
+          "observed": { "type": "number" },
+          "baseline": { "type": "number" },
+          "unit": { "type": "string", "minLength": 1 },
+          "observed_at": { "$ref": "#/$defs/timestamp" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "topology": {
+      "type": "object",
+      "required": ["neighbors_healthy", "transport_path_healthy", "shared_hardware_alarm"],
+      "properties": {
+        "neighbors_healthy": { "type": "boolean" },
+        "transport_path_healthy": { "type": "boolean" },
+        "shared_hardware_alarm": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "recent_changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["change_id", "completed_at", "scope", "description", "before", "after", "rollback_available"],
+        "properties": {
+          "change_id": { "type": "string", "minLength": 1 },
+          "completed_at": { "$ref": "#/$defs/timestamp" },
+          "scope": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "before": { "type": "object" },
+          "after": { "type": "object" },
+          "rollback_available": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "context_limits": {
+      "type": "object",
+      "required": ["lookback_minutes", "sites", "permitted_data_classes", "customer_identifiers_included"],
+      "properties": {
+        "lookback_minutes": { "type": "integer", "minimum": 1 },
+        "sites": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "permitted_data_classes": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "customer_identifiers_included": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "timestamp": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" }
+  }
+}
