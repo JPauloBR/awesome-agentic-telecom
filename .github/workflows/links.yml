@@ -23,6 +23,14 @@ jobs:
       - run: npm ci
       - name: Validate scenario fixtures
         run: ./scripts/validate-fixtures.sh
+      - name: Test executable incident-triage runtime
+        run: npm run test:runtime
+      - name: Smoke-test success and rollback demos
+        run: |
+          npm run demo -- --output demo-output/success
+          npm run demo:rollback
+          node examples/cell-site-degradation/runtime/replay-trace.mjs demo-output/success/trace.jsonl
+          node examples/cell-site-degradation/runtime/replay-trace.mjs demo-output/rollback/trace.jsonl
 
   links:
     runs-on: ubuntu-latest

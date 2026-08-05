@@ -15,6 +15,19 @@ The triage objective is to determine whether the degradation was caused by the r
 - [`policy-decision.json`](policy-decision.json) — deterministic authorization results and the operator approval record.
 - [`trace.jsonl`](trace.jsonl) — successful recovery trace, one JSON event per line.
 - [`trace-rollback.jsonl`](trace-rollback.jsonl) — failed-postcondition path that rolls back and escalates.
+- [`runtime/`](runtime/) — executable implementation of the control loop with mock telecom tools, deterministic traces, replay validation, safety evaluations, and OTLP/JSON output.
+
+## Run it
+
+From the repository root:
+
+```bash
+npm ci
+npm run demo
+npm run demo:rollback
+```
+
+The first command exercises successful recovery. The second forces failed postconditions, executes the predeclared rollback, restores the original tilt, and escalates. Both runs are local and API-key-free.
 
 ## Execution walkthrough
 

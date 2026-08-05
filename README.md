@@ -14,6 +14,7 @@ The focus is the layer between an AI model and a production telecom environment:
 - [Evaluation and observability](#evaluation-and-observability)
 - [Safety and governance](#safety-and-governance)
 - [Reference architectures](#reference-architectures)
+- [Run the executable demo](#run-the-executable-demo)
 - [Use-case map](#use-case-map)
 - [Contributing](#contributing)
 - [License](#license)
@@ -79,7 +80,20 @@ The focus is the layer between an AI model and a production telecom environment:
 
 - [Agent-assisted telecom incident triage](docs/incident-triage.md) — a vendor-neutral control loop for correlating operational signals, gathering bounded context, planning diagnostics, enforcing policy, executing tools, and escalating to a human operator.
   - [Worked scenario: cell-site degradation after a configuration change](examples/cell-site-degradation/README.md) — machine-readable evidence, plan, policy decision, tool results, rollback, and audit trace.
+  - [Executable incident-triage runtime](examples/cell-site-degradation/runtime/README.md) — a local, API-key-free control loop with mock telecom tools, approval enforcement, idempotent writes, rollback, deterministic replay, evaluations, and OTLP/JSON telemetry.
   - [Reusable JSON Schemas](schemas/README.md) — Draft 2020-12 contracts for incident evidence, plans, policy decisions, and trace events.
+
+## Run the executable demo
+
+The reference scenario now runs as code. It uses the checked-in incident, plan, and policy artifacts and requires no model API or network access.
+
+```bash
+npm ci
+npm run demo
+npm run demo:rollback
+```
+
+Each run produces an append-only JSONL audit trace, OpenTelemetry Protocol JSON, and machine-readable safety evaluation results under `demo-output/`. See the [runtime documentation](examples/cell-site-degradation/runtime/README.md) for replay and failure-path commands.
 
 ## Use-case map
 

@@ -5,7 +5,10 @@
   "description": "Validation tooling for the Awesome Agentic Telecom reference scenarios",
   "license": "CC0-1.0",
   "scripts": {
-    "validate": "./scripts/validate-fixtures.sh"
+    "validate": "./scripts/validate-fixtures.sh",
+    "test:runtime": "node --test examples/cell-site-degradation/runtime/*.test.mjs",
+    "demo": "node examples/cell-site-degradation/runtime/run-demo.mjs",
+    "demo:rollback": "node examples/cell-site-degradation/runtime/run-demo.mjs --outcome rollback --output demo-output/rollback"
   },
   "devDependencies": {
     "ajv": "8.20.0"

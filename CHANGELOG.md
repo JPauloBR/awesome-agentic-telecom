@@ -2,6 +2,15 @@
 
 All notable changes to Awesome Agentic Telecom are documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- Executable, API-key-free incident-triage runtime driven by the existing cell-site degradation contracts.
+- Governed mock telecom tools with approval enforcement, idempotent mutation, failed-postcondition rollback, and terminal escalation.
+- Deterministic audit-trace replay, machine-readable safety evaluations, and OTLP/JSON telemetry output.
+- Behavioral tests and CI smoke tests for successful recovery, denied or expired approval, rollback, replay rejection, idempotency, and telemetry correlation.
+
 ## [0.1.0] - 2026-08-03
 
 ### Added
