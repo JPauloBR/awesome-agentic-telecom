@@ -4,6 +4,8 @@ This directory turns the cell-site degradation artifacts into a deterministic, l
 
 The runtime is synthetic, vendor-neutral, API-key-free, and built only with Node.js standard-library modules.
 
+![Terminal demo showing successful recovery followed by failed-postcondition rollback and escalation](demo.gif)
+
 ## What it proves
 
 - The checked-in incident, plan, and policy artifacts agree before execution starts.
@@ -44,7 +46,7 @@ npm run demo -- --approval denied --output demo-output/denied
 Replay and validate a generated trace:
 
 ```bash
-node examples/cell-site-degradation/runtime/replay-trace.mjs demo-output/trace.jsonl
+npm run replay:rollback
 ```
 
 Run the behavioral tests:
@@ -69,3 +71,4 @@ The fixed timestamps and trace identifiers make local runs reproducible. A produ
 - [`run-demo.mjs`](run-demo.mjs) — command-line runner and artifact writer.
 - [`replay-trace.mjs`](replay-trace.mjs) — standalone audit-trace replay validator.
 - [`triage-runtime.test.mjs`](triage-runtime.test.mjs) — behavioral and negative safety tests.
+- [`demo.tape`](demo.tape) — reproducible [VHS](https://github.com/charmbracelet/vhs) source for the terminal recording.

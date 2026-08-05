@@ -87,6 +87,8 @@ The focus is the layer between an AI model and a production telecom environment:
 
 The reference scenario now runs as code. It uses the checked-in incident, plan, and policy artifacts and requires no model API or network access.
 
+![Terminal demo showing successful recovery followed by failed-postcondition rollback and escalation](examples/cell-site-degradation/runtime/demo.gif)
+
 ```bash
 npm ci
 npm run demo

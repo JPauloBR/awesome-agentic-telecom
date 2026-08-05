@@ -1,6 +1,6 @@
 {
   "name": "awesome-agentic-telecom-contracts",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Validation tooling for the Awesome Agentic Telecom reference scenarios",
   "license": "CC0-1.0",
@@ -8,7 +8,8 @@
     "validate": "./scripts/validate-fixtures.sh",
     "test:runtime": "node --test examples/cell-site-degradation/runtime/*.test.mjs",
     "demo": "node examples/cell-site-degradation/runtime/run-demo.mjs",
-    "demo:rollback": "node examples/cell-site-degradation/runtime/run-demo.mjs --outcome rollback --output demo-output/rollback"
+    "demo:rollback": "node examples/cell-site-degradation/runtime/run-demo.mjs --outcome rollback --output demo-output/rollback",
+    "replay:rollback": "node examples/cell-site-degradation/runtime/replay-trace.mjs demo-output/rollback/trace.jsonl"
   },
   "devDependencies": {
     "ajv": "8.20.0"
